@@ -14,11 +14,15 @@ Open http://localhost:8000. This repository is a plain static site. For GitHub P
 
 ## Features
 
-- Browse eight real-photograph gift products, filter by category, and inspect each isolated photograph or its source photograph. Pan and zoom in either view.
+- Browse nine real-photograph gift products, filter by category, and inspect each isolated photograph or its source photograph. Pan and zoom in either view. Switch between front, right, back and left photographs with a flip animation, swipe or arrow keys. The vintage Valentine postcard includes real front and back scans of the same card. Other views show an honest “photo not available” message until a matching angle photograph is supplied.
 - Compose your hamper in a photograph of a real box; gift placement and opening/closing wrapping transitions are animated. The preview includes three box sizes, five ribbons, quantity adjustment, capacity limits and live INR pricing.
 - Personalise a frame using JPG, PNG or WebP (up to 20 MB). The picture is cropped into the actual photographed frame, previewed on-device and included in the local review.
 - Start from three editable presets, add a recipient and note, save/reopen hampers, download a summary, or copy a share link that excludes personal photos, recipient names and messages.
 - Responsive static HTML/CSS/JS, Canvas 2D photographic composition, static photo fallback, keyboard controls and reduced-motion support.
+
+## Product angle photographs
+
+In Preview gift, use Front, Right, Back or Left, or press Flip. The Product photos dialog accepts matching local JPG, PNG and WebP views of the same physical product; they are resized, stored separately on the current device, and not transmitted or included in hamper share links. Add official supplier angles to assets/photos/ and register their filenames in product-angles.js. This deployable manifest supports front, right, back, left and original photo names. Before production, replace sample photographs with verified supplier assets. The local photos change only the angle viewer, not the store catalogue or hamper composition.
 
 ## Photography and attribution
 
@@ -30,6 +34,7 @@ See [Photo credits](credits.html) for the original source links, photographer na
 
 - `index.html`: storefront and hamper builder.
 - `styles.css`: responsive design system.
+- `product-angles.js`: catalogue photo filenames by product and angle.
 - `models.js`: photo previews, canvas composition, packaging color grading and animation.
 - `app.js`: gift catalogue, selection state, price/capacity validation, photo crop, review and persistence.
 - `assets/photos/`: original and manually isolated photo assets.

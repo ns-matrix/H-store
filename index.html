@@ -19,18 +19,28 @@
     <div class="workspace">
       <div class="scene-header"><div><span class="kicker">THE GIFT STUDIO</span><h2 id="stageTitle">Your Valentine's hamper</h2></div><div class="scene-tabs" role="group" aria-label="Photo preview mode"><button id="hamperMode" class="mode active" aria-pressed="true">My hamper</button><button id="giftMode" class="mode" aria-pressed="false">Preview gift</button></div></div>
       <div class="scene" id="scene">
-        <canvas id="viewer" tabindex="0" aria-label="Interactive photographic gift preview. Zoom in and drag to pan." role="img"></canvas>
+        <canvas id="viewer" tabindex="0" aria-label="Interactive photographic gift preview. Swipe or use left and right keys to change angle; zoom in to pan." role="img"></canvas>
         <div id="fallback" class="fallback hidden" aria-label="Image preview"></div>
-        <div class="scene-top"><span class="live-label"><span></span> <span id="renderLabel">PHOTO PREVIEW</span></span><span id="stageTag">♡ YOUR CREATION</span></div>
+        <div class="angle-empty hidden" id="angleEmpty"><div class="angle-empty-icon" aria-hidden="true">◫</div><strong id="angleEmptyTitle">Back photo not available</strong><p>Use a photograph of this exact item to see this angle.</p><button class="soft-button" id="addAnglePhoto">Add real photo</button></div><div class="scene-top"><span class="live-label"><span></span> <span id="renderLabel">PHOTO PREVIEW</span></span><span id="stageTag">♡ YOUR CREATION</span></div>
         <div class="gift-nav hidden" id="giftNav"><button id="previousModel" aria-label="Previous gift photo">‹</button><button id="nextModel" aria-label="Next gift photo">›</button></div><div class="scene-controls"><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button id="resetView" title="Reset photo view" aria-label="Reset photo view">⟲</button></div>
         <div class="scene-caption"><span id="interactionGuide">Scroll to zoom · Drag when zoomed</span><button class="spin-btn hidden" id="originalPhoto" aria-pressed="false">View original photo</button></div>
+      </div>
+      <div class="angle-bar hidden" id="angleBar">
+        <div class="angle-tabs" role="group" aria-label="Product photo angles">
+          <button class="angle-tab active" data-angle="front" aria-pressed="true"><span class="angle-dot"></span>Front</button>
+          <button class="angle-tab" data-angle="right" aria-pressed="false"><span class="angle-dot"></span>Right</button>
+          <button class="angle-tab" data-angle="back" aria-pressed="false"><span class="angle-dot"></span>Back</button>
+          <button class="angle-tab" data-angle="left" aria-pressed="false"><span class="angle-dot"></span>Left</button>
+        </div>
+        <div class="angle-actions"><button id="flipProduct" type="button" class="flip-button" aria-label="Flip to opposite product angle"><span aria-hidden="true">⟳</span> Flip</button><button type="button" class="text-link" id="manageAngles">Product photos</button></div>
+        <p id="angleStatus" class="angle-status" role="status"></p>
       </div>
       <div class="stage-info" id="stageInfo"><div><span class="kicker" id="stageSmall">READY TO PERSONALISE</span><strong id="stageSummary">A little love, arranged just for you.</strong></div><div class="stage-actions"><button class="soft-button" id="stageAction">Explore gifts</button><button class="wrap-button" id="wrapGift" aria-pressed="false"><span aria-hidden="true">✧</span> Wrap gift</button></div></div>
     </div>
   <section class="collection" id="collection">
     <div class="collection-head"><div><span class="kicker">THE LITTLE THINGS</span><h2>Pick what they’ll love.</h2></div><div class="collection-tools"><div class="filter-list" id="filters" role="group" aria-label="Gift categories"></div><div class="carousel-controls"><button id="prevGift" aria-label="Scroll gifts left">‹</button><button id="nextGift" aria-label="Scroll gifts right">›</button></div></div></div>
     <div class="gift-rail" id="giftRail" aria-label="Gift collection"></div>
-    <div class="collection-hint"><span>Scroll to explore <span class="hint-desktop">· Tap any gift to see its photograph</span></span><span id="collectionCount">8 lovely things</span></div>
+    <div class="collection-hint"><span>Scroll to explore <span class="hint-desktop">· Tap any gift to flip its photo views</span></span><span id="collectionCount">9 lovely things</span></div>
   <p class="photo-disclosure">Real-photograph preview. Sample product photos and packaging colors are illustrative, not verified inventory.</p>
   </section>
     </div>
@@ -51,11 +61,16 @@
   <section class="how" id="how"><div class="how-title"><span class="kicker">THE BEAUTY IS IN THE MAKING</span><h2>From your heart<br>to their hands.</h2><button class="dark-button" id="startBuild">Build your gift</button></div><div class="how-steps"><div><span>♡</span><h3>Choose their favourites</h3><p>Find the little things that remind you of them.</p></div><div><span>▢</span><h3>Bring it all together</h3><p>Choose a keepsake box and preview the arrangement with photographs.</p></div><div><span>✎</span><h3>Make it personal</h3><p>Write a note from the heart and save your creation.</p></div></div></section>
 </main>
 <footer><span class="logo"><span class="logo-icon">♡</span> h–store<span class="logo-period">.</span></span><span>Made for the moments that matter. <b>♡</b></span><span>H-store · Valentine concept shop · <a href="credits.html">Photo credits</a></span></footer>
+<dialog id="angleDialog" aria-labelledby="angleDialogTitle">
+  <div class="dialog-head"><div><span class="kicker">REAL PRODUCT PHOTOS</span><h2 id="angleDialogTitle">Product photo angles</h2></div><button class="round" id="closeAngles" aria-label="Close product photos">×</button></div>
+  <div class="review-body"><p>Attach photos of the <strong>same physical item</strong> from each angle. These are local viewer previews; they do not change the store catalogue or get shared.</p><div class="angle-photo-list" id="anglePhotoList"></div><p class="photo-privacy">JPG, PNG or WebP, up to 20 MB. Images are resized and kept on this device.</p><input type="file" class="sr-only" id="angleInput" accept="image/jpeg,image/png,image/webp" aria-label="Upload matching product angle photo"></div>
+  <div class="review-footer"><button class="dark-button" id="doneAngles">Done</button></div>
+</dialog>
 <dialog id="review" aria-labelledby="reviewTitle"><div class="dialog-head"><div><span class="kicker">ONE OF A KIND</span><h2 id="reviewTitle">Your love, packed.</h2></div><button class="round" id="closeReview" aria-label="Close review">×</button></div><div class="review-body" id="reviewBody"></div><div class="review-footer"><button class="dark-button" id="saveHamper">Save this hamper</button><button class="soft-button" id="downloadHamper">Download summary</button><button class="text-link" id="shareHamper">Copy share link</button></div><p class="dialog-note">Demo collection only. Your selections stay on this device unless you share them.</p></dialog>
 <dialog id="savedDialog" aria-labelledby="savedTitle"><div class="dialog-head"><h2 id="savedTitle">Saved hampers</h2><button class="round" id="closeSaved" aria-label="Close saved hampers">×</button></div><div class="review-body" id="savedList"></div></dialog>
 <dialog id="resetDialog" aria-labelledby="resetTitle"><div class="dialog-head"><h2 id="resetTitle">Start fresh?</h2><button class="round" id="cancelReset" aria-label="Cancel reset">×</button></div><div class="review-body"><p>This clears your current gift selections, photo and note. Saved hampers will not change.</p></div><div class="review-footer"><button class="dark-button" id="confirmReset">Clear hamper</button><button class="soft-button" id="cancelReset2">Keep building</button></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="models.js"></script><script src="app.js"></script>
+<script src="product-angles.js"></script><script src="models.js"></script><script src="app.js"></script>
 </body>
 </html>
 
