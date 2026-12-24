@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fbf5ef"><meta name="description" content="H-store Gift Studio. Design a unique Valentine hamper and see your gifts come together in 3D."><title>H-store | The Gift Studio</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <a href="#top" class="logo" aria-label="H-store home"><span class="logo-icon">♡</span> h<span class="logo-dash">–</span>store<span class="logo-period">.</span></a>
+  <nav aria-label="Main navigation"><button class="nav-btn selected" data-target="studio">Gift studio</button><button class="nav-btn" data-target="collection">Shop gifts</button><button class="nav-btn" data-target="how">How it works</button></nav>
+  <button class="saved-btn" id="savedBtn"><span class="bag-ico" aria-hidden="true">♡</span><span>Saved hamper</span><b id="savedCount">0</b></button>
+</header>
+<main id="top">
+  <section class="intro" id="studio">
+    <div class="intro-title"><div class="season"><span class="tiny-heart">♥</span> THE VALENTINE COLLECTION</div><h1>Made with <em>love.</em><span class="h1-dot">.</span></h1><p>One-of-a-kind gifts, made by you.</p></div>
+    <div class="intro-aside"><div class="stamp"><span>MADE</span><strong>♡</strong><span>WITH LOVE</span></div><div><strong>Your gift. Your story.</strong><p>Pick the pieces, make it personal, and watch your hamper come to life.</p></div></div>
+  </section>
+  <section class="studio">
+    <div class="studio-left">
+    <div class="workspace">
+      <div class="scene-header"><div><span class="kicker">THE GIFT STUDIO</span><h2 id="stageTitle">Your Valentine's hamper</h2></div><div class="scene-tabs" role="group" aria-label="3D preview mode"><button id="hamperMode" class="mode active" aria-pressed="true">My hamper</button><button id="giftMode" class="mode" aria-pressed="false">Preview gift</button></div></div>
+      <div class="scene" id="scene">
+        <canvas id="viewer" tabindex="0" aria-label="Interactive 3D gift preview. Drag or use left and right arrows to rotate." role="img"></canvas>
+        <div id="fallback" class="fallback hidden" aria-label="Image preview"></div>
+        <div class="scene-top"><span class="live-label"><span></span> <span id="renderLabel">3D PREVIEW</span></span><span id="stageTag">♡ YOUR CREATION</span></div>
+        <div class="gift-nav hidden" id="giftNav"><button id="previousModel" aria-label="Previous gift model">‹</button><button id="nextModel" aria-label="Next gift model">›</button></div><div class="scene-controls"><button id="rotateLeft" title="Rotate left" aria-label="Rotate left">↶</button><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button id="resetView" title="Reset 3D view" aria-label="Reset 3D view">⟲</button></div>
+        <div class="scene-caption"><span id="interactionGuide">Drag to rotate · Scroll to zoom</span><button class="spin-btn" id="spin" aria-pressed="false"><span class="spin-icon">◉</span> Auto rotate</button></div>
+      </div>
+      <div class="stage-info" id="stageInfo"><div><span class="kicker" id="stageSmall">READY TO PERSONALISE</span><strong id="stageSummary">A little love, arranged just for you.</strong></div><button class="soft-button" id="stageAction">Explore gifts</button></div>
+    </div>
+  <section class="collection" id="collection">
+    <div class="collection-head"><div><span class="kicker">THE LITTLE THINGS</span><h2>Pick what they’ll love.</h2></div><div class="collection-tools"><div class="filter-list" id="filters" role="group" aria-label="Gift categories"></div><div class="carousel-controls"><button id="prevGift" aria-label="Scroll gifts left">‹</button><button id="nextGift" aria-label="Scroll gifts right">›</button></div></div></div>
+    <div class="gift-rail" id="giftRail" aria-label="Gift collection"></div>
+    <div class="collection-hint"><span>Scroll to explore <span class="hint-desktop">· Tap any gift to see it in 3D</span></span><span id="collectionCount">8 lovely things</span></div>
+  </section>
+    </div>
+    <aside class="builder" aria-label="Build your hamper">
+      <div class="builder-head"><div><div class="kicker">MAKE IT YOURS</div><h2>Build a hamper</h2></div><button id="newHamper" class="text-link">Start over</button></div>
+      <div class="builder-progress"><div class="progress-track"><span id="progressFill"></span></div><strong id="capacityText">3 / 6 pieces</strong></div>
+      <div class="builder-scroll">
+        <section class="builder-part"><div class="part-head"><span class="step-dot">1</span><h3>Choose a box</h3></div><div class="box-options" id="boxOptions"></div></section>
+        <section class="builder-part"><div class="part-head"><span class="step-dot">2</span><h3>Pick a ribbon</h3></div><div class="ribbons" id="ribbons"></div></section>
+        <section class="builder-part items-part"><div class="part-head"><span class="step-dot">3</span><h3>Inside your box <span class="item-badge" id="itemCount">3</span></h3></div><div id="contents" class="contents"></div><button class="text-link add-more" id="addMore">+ Add more gifts</button></section>
+        <section class="builder-part"><div class="part-head"><span class="step-dot">4</span><h3>Write a little note</h3></div><label for="recipient" class="sr-only">Recipient name</label><input type="text" id="recipient" maxlength="40" placeholder="To someone special"><label for="message" class="sr-only">Personal message</label><textarea id="message" maxlength="180" placeholder="Say something from the heart…" rows="2"></textarea><div class="message-meta"><span>Complimentary message card</span><span id="characterCount">0/180</span></div></section>
+      </div>
+      <div class="builder-footer"><div class="total"><span>Hamper total <small>incl. packaging</small></span><strong id="total">₹0</strong></div><button class="primary" id="reviewBtn">Review my hamper <span>♡</span></button><p>Concept store · No payment required</p></div>
+    </aside>
+  </section>
+  <section class="curated"><div><div class="kicker">START WITH A LITTLE INSPIRATION</div><h2>Love comes in many forms.</h2></div><div id="presetList" class="presets"></div></section>
+  <section class="how" id="how"><div class="how-title"><span class="kicker">THE BEAUTY IS IN THE MAKING</span><h2>From your heart<br>to their hands.</h2><button class="dark-button" id="startBuild">Build your gift</button></div><div class="how-steps"><div><span>♡</span><h3>Choose their favourites</h3><p>Find the little things that remind you of them.</p></div><div><span>▢</span><h3>Bring it all together</h3><p>Choose a keepsake box and see the arrangement in 3D.</p></div><div><span>✎</span><h3>Make it personal</h3><p>Write a note from the heart and save your creation.</p></div></div></section>
+</main>
+<footer><span class="logo"><span class="logo-icon">♡</span> h–store<span class="logo-period">.</span></span><span>Made for the moments that matter. <b>♡</b></span><span>H-store · Valentine concept shop</span></footer>
+<dialog id="review" aria-labelledby="reviewTitle"><div class="dialog-head"><div><span class="kicker">ONE OF A KIND</span><h2 id="reviewTitle">Your love, packed.</h2></div><button class="round" id="closeReview" aria-label="Close review">×</button></div><div class="review-body" id="reviewBody"></div><div class="review-footer"><button class="dark-button" id="saveHamper">Save this hamper</button><button class="soft-button" id="downloadHamper">Download summary</button><button class="text-link" id="shareHamper">Copy share link</button></div><p class="dialog-note">Demo collection only. Your selections stay on this device unless you share them.</p></dialog>
+<dialog id="savedDialog" aria-labelledby="savedTitle"><div class="dialog-head"><h2 id="savedTitle">Saved hampers</h2><button class="round" id="closeSaved" aria-label="Close saved hampers">×</button></div><div class="review-body" id="savedList"></div></dialog>
+<dialog id="resetDialog" aria-labelledby="resetTitle"><div class="dialog-head"><h2 id="resetTitle">Start fresh?</h2><button class="round" id="cancelReset" aria-label="Cancel reset">×</button></div><div class="review-body"><p>This clears your current gift selections and note. Saved hampers will not change.</p></div><div class="review-footer"><button class="dark-button" id="confirmReset">Clear hamper</button><button class="soft-button" id="cancelReset2">Keep building</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="models.js"></script><script src="app.js"></script>
+</body>
+</html>
