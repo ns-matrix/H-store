@@ -43,3 +43,10 @@ Manual desktop browser QA covered interactive 3D rendering on software graphics,
 ## Demo scope
 
 Prices, gift descriptions, packaging and imagery are illustrative. No real inventory, checkout, payment, delivery, authentication or order fulfilment is connected. Saved hampers and notes use browser-local storage. This is an original prototype of the shopping experience, not a live commerce operation.
+
+
+## Real-material studio upgrade
+- Eight original, rotatable procedural 3D gift models use generated photographic fur, velvet, rose-petal, paper, oak, metal, ceramic and fabric material swatches. Both WebGL and the CPU renderer sample the material atlas. These are hand-modelled approximations, not scans of physical inventory.
+- Adding an individual gift animates that item's placement into the layout. **Wrap gift** animates the box sides, cover, ribbon and bow; **Open gift** reverses the sequence. Reduced-motion preferences skip the longer motion.
+- **Personalise a photo frame** accepts JPG, PNG and WebP up to 20 MB, crops to the frame aspect ratio and compresses a local JPEG. The result is a real 3D photo texture and appears in the review if the frame is included. It stays in the browser's local storage, never in the share URL, and can be removed or replaced. Saved hampers keep their own local copies.
+- This is a concept store; there is no server-side photo upload, stock management or checkout.
