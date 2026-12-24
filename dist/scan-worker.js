@@ -1,0 +1,2 @@
+importScripts('scan-core.js');
+self.onmessage=e=>{try{const {captures,resolution}=e.data;const mesh=ScanCore.reconstruct(captures,resolution,(value,message)=>self.postMessage({kind:'progress',value,message}));self.postMessage({kind:'result',mesh},[mesh.positions.buffer,mesh.normals.buffer,mesh.indices.buffer,mesh.colors.buffer,mesh.atlas.rgba.buffer])}catch(e){self.postMessage({kind:'error',message:e.message||'Reconstruction failed'})}};

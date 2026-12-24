@@ -51,3 +51,13 @@ node tests/self-test.mjs
 ## Demo scope
 
 Products, prices and packaging are illustrative. No real inventory, payment, delivery, authentication or order fulfilment is connected. Images uploaded for a custom frame stay in the browser's own local storage; they are not sent to a server or included in shared links. The preview is 2D, not an actual packing simulation.
+
+## Product Lab — real photo-to-3D reconstruction
+
+Open `dist/scan.html` from the Gift Studio's **Scan a product** link. Capture the same opaque product against a contrasting, plain backdrop. Four cardinal photos are required; four diagonal photos and a top photo improve the estimate. Use the mask preview and background-tolerance control to check segmentation. The browser carves a visual hull and builds an indexed triangulated surface, with projected and blended photo textures. WebGL2 provides view-dependent texture projection and a software z-buffer is available as a fallback. This is intentionally non-generative: unseen surfaces and concavities cannot be recovered accurately from silhouettes; precise photogrammetry or depth scanning is a separate capability.
+
+Save your name, category, price, and reconstructed model locally (IndexedDB + catalogue metadata in localStorage), preview and orbit the model in the main Gift Studio, add its captured front image to the existing animated photo-based hamper arrangement, or export a textured GLB. Scan metadata and geometry are not shared across devices or by hamper links. Twelve local products can be managed via Product Lab. No backend or API key required.
+
+The demonstration capture set is nine orthographic views rendered from Google Scanned Objects' physical teddy bear scan, not AI-generated product images: [Lovable Huggable Cuddly Boutique Teddy Bear Beige](https://huggingface.co/datasets/hugging-3d/gso-objects/tree/main/objects/Lovable_Huggable_Cuddly_Boutique_Teddy_Bear_Beige), Copyright 2020 Google LLC, CC BY 4.0. Resized and WebP encoded. Reconstruction uses the nine images, not the source model. See `dist/credits.html`.
+
+Tests: `node tests/self-test.mjs` and `node tests/scan-test.mjs`.
